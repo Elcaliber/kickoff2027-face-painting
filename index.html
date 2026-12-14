@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilihan Face Painting · Kick Off 2027 BIGIANT</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C4199;--navy-d:#082d6b;--gold:#F2B705;--ok:#1a8f4c;--no:#c0392b;--bg:#f3f5f9;--ink:#14213d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:120px}
+header{background:linear-gradient(135deg,var(--navy-d),var(--navy));color:#fff;padding:36px 20px 44px;text-align:center}
+header img{height:58px;margin-bottom:14px}
+header .kicker{letter-spacing:.2em;font-size:12px;font-weight:600;color:var(--gold)}
+header h1{font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.15;margin:6px 0 10px}
+header p{max-width:620px;margin:0 auto;font-size:14px;opacity:.9;line-height:1.6}
+.how{max-width:1100px;margin:-22px auto 0;padding:0 16px}
+.how div{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 20px rgba(12,65,153,.08);font-size:13.5px;line-height:1.6}
+.how b{color:var(--navy)}
+.grid{max-width:1100px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);border:3px solid transparent;transition:border-color .15s,transform .15s;display:flex;flex-direction:column}
+.card.ok{border-color:var(--ok)}.card.no{border-color:var(--no)}
+.ph{position:relative;aspect-ratio:4/5;background:#dde3ee;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:20px}
+.tag{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--navy-d);font-weight:700;font-size:11px;padding:4px 9px;border-radius:20px;letter-spacing:.04em}
+.stamp{position:absolute;bottom:10px;right:10px;font-weight:700;font-size:13px;padding:5px 12px;border-radius:20px;color:#fff;display:none}
+.card.ok .stamp{display:block;background:var(--ok)}.card.no .stamp{display:block;background:var(--no)}
+.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:16px;font-weight:700;color:var(--navy-d)}
+.body p{font-size:12.5px;color:#55607a;line-height:1.5;flex:1}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btns button{white-space:nowrap;font-family:inherit;font-size:13.5px;font-weight:600;padding:11px 6px;border-radius:10px;border:2px solid;background:#fff;cursor:pointer}
+.b-ok{border-color:var(--ok);color:var(--ok)}.b-no{border-color:var(--no);color:var(--no)}
+.card.ok .b-ok{background:var(--ok);color:#fff}.card.no .b-no{background:var(--no);color:#fff}
+.note{font-family:inherit;font-size:12.5px;border:1px solid #d5dbe7;border-radius:8px;padding:8px 10px;width:100%;resize:vertical;min-height:36px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 24px rgba(0,0,0,.1);padding:12px 16px;z-index:5}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.count{font-size:14px;flex:1;min-width:200px}
+.count b.o{color:var(--ok)}.count b.n{color:var(--no)}
+.bar button{font-family:inherit;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+.wa{background:#25D366;color:#fff}.cp{background:var(--navy);color:#fff}.rs{background:#eef1f6;color:#55607a}
+.lb{position:fixed;inset:0;background:rgba(5,15,35,.92);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out;padding:16px}
+.lb img{max-width:100%;max-height:100%;border-radius:10px}
+.lb.on{display:flex}
+footer{text-align:center;font-size:12px;color:#8a93a8;margin:24px 16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.png" alt="BIGIANT">
+  <div class="kicker">KICK OFF 2027 · DO IT GREATer</div>
+  <h1>Pilihan Desain Face Painting</h1>
+  <p>Ada 11 pilihan desain yang simpel dan cepat dikerjakan painter. Foto di bawah adalah contoh tampilan (mockup), jadi hasil aslinya bisa sedikit beda.</p>
+</header>
+
+<section class="how"><div>
+  <b>Cara pilih:</b> tekan <b>✓ Oke</b> atau <b>✗ Nggak oke</b> di tiap desain (boleh tambah catatan). Klik fotonya untuk lihat lebih besar. Kalau sudah, tekan <b>Kirim via WhatsApp</b> di bawah. Pilihan tersimpan otomatis di HP/laptop ini.
+</div></section>
+
+<main class="grid" id="grid"></main>
+<footer>BIGIANT Group · Mockup face painting Kick Off 2027</footer>
+
+<div class="bar"><div class="in">
+  <div class="count" id="count"></div>
+  <button class="rs" id="reset">Ulang</button>
+  <button class="cp" id="copy">Salin hasil</button>
+  <button class="wa" id="wa">Kirim via WhatsApp</button>
+</div></div>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const D=[
+ {n:"01",t:"Logo BIGIANT",g:"BIGIANT",d:"Logo BIGIANT biru (stencil) + 3 titik putih kecil."},
+ {n:"02",t:"Logo BIGIANT Emas",g:"BIGIANT",d:"Logo BIGIANT warna emas dengan glitter."},
+ {n:"03",t:"Swoosh & Bintang",g:"Umum",d:"Satu sapuan biru melengkung + 3 bintang emas kecil."},
+ {n:"06",t:"Sporty",g:"Umum",d:"Dua garis biru + satu bintang putih. Paling cepat dikerjakan."},
+ {n:"07",t:"Panah GREATer",g:"Umum",d:"Panah biru melengkung ke atas + bintang emas, sesuai tema DO IT GREATer."},
+ {n:"08",t:"MDiT",g:"MDiT",d:"Tulisan MDiT biru + bintang emas kecil."},
+ {n:"09",t:"MDRT",g:"MDRT",d:"Tulisan MDRT emas + sapuan biru di bawahnya."},
+ {n:"11",t:"Champion",g:"CHAMPION",d:"Tulisan CHAMPION emas + piala kecil."},
+ {n:"13",t:"Premier",g:"PREMIER",d:"Tulisan PREMIER + mahkota biru dengan glitter emas."},
+ {n:"14",t:"Kelopak Biru",g:"Umum",d:"Tiga kelopak biru + titik putih. Lembut, cocok untuk yang mau simpel."},
+ {n:"16",t:"Bintang & Titik",g:"Umum",d:"Bintang biru + lengkungan titik putih."}
+];
+const KEY="fp-kickoff2027-v1";
+let S=JSON.parse(localStorage.getItem(KEY)||"{}");
+const grid=document.getElementById("grid");
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+D.forEach(x=>{
+  const c=el("article","card");c.id="c"+x.n;
+  const ph=el("div","ph");const im=el("img");im.src="img/"+x.n+".jpg";im.alt=x.t;im.loading="lazy";
+  ph.append(im,el("span","num","#"+x.n),el("span","tag",x.g),el("span","stamp",""));
+  ph.onclick=()=>{const lb=document.getElementById("lb");lb.querySelector("img").src=im.src;lb.classList.add("on");};
+  const b=el("div","body");b.append(el("h3",null,x.t),el("p",null,x.d));
+  const bt=el("div","btns");const ok=el("button","b-ok","✓ Oke");const no=el("button","b-no","✗ Nggak oke");
+  ok.onclick=()=>set(x.n,"ok");no.onclick=()=>set(x.n,"no");bt.append(ok,no);
+  const nt=el("textarea","note");nt.rows=1;nt.placeholder="Catatan (opsional)";nt.value=(S[x.n]&&S[x.n].c)||"";
+  nt.oninput=()=>{S[x.n]=S[x.n]||{};S[x.n].c=nt.value;save();};
+  b.append(bt,nt);c.append(ph,b);grid.append(c);
+});
+function set(n,v){S[n]=S[n]||{};S[n].v=(S[n].v===v?null:v);save();render();}
+function render(){
+  let o=0,no=0;
+  D.forEach(x=>{const c=document.getElementById("c"+x.n);const v=S[x.n]&&S[x.n].v;
+    c.classList.toggle("ok",v==="ok");c.classList.toggle("no",v==="no");
+    c.querySelector(".stamp").textContent=v==="ok"?"✓ Oke":v==="no"?"✗ Nggak oke":"";
+    if(v==="ok")o++;if(v==="no")no++;});
+  const cnt=document.getElementById("count");cnt.textContent="";
+  const a=el("b","o",o+" oke");const b=el("b","n",no+" nggak oke");
+  cnt.append(a," · ",b," · "+(D.length-o-no)+" belum dipilih");
+}
+function summary(){
+  const L=["Pilihan Face Painting Kick Off 2027",""];
+  const add=(lbl,v)=>{const r=D.filter(x=>S[x.n]&&S[x.n].v===v);if(!r.length)return;L.push(lbl);
+    r.forEach(x=>L.push("- #"+x.n+" "+x.t+(S[x.n].c?" ("+S[x.n].c.trim()+")":"")));L.push("");};
+  add("OKE:","ok");add("NGGAK OKE:","no");
+  const u=D.filter(x=>!(S[x.n]&&S[x.n].v));if(u.length)L.push("Belum dipilih: "+u.map(x=>"#"+x.n).join(", "));
+  return L.join("\n").trim();
+}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800);}
+document.getElementById("wa").onclick=()=>{window.open("https://wa.me/?text="+encodeURIComponent(summary()),"_blank");};
+document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast("Hasil disalin");}catch(e){prompt("Salin teks ini:",summary());}};
+document.getElementById("reset").onclick=()=>{if(confirm("Hapus semua pilihan dan mulai ulang?")){S={};save();document.querySelectorAll(".note").forEach(t=>t.value="");render();}};
+document.getElementById("lb").onclick=e=>e.currentTarget.classList.remove("on");
+render();
+</script>
+</body>
+</html>
